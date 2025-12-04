@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Fee Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a href="index.html" class="navbar-brand">
+                    <img src="images/logo.png" alt="Learners Academy Logo" style="width: 64px;">
+                    <div class="brand d-flex flex-column">
+                        <p class="brand-name fw-bold">Learners Academy</p>
+                        <p class="brand-tagline text-secondary">Quality meets Affordability</p>
+                    </div>
+                </a>
+                <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav-bar">
+                    <span class="navbar-toggler-icon ms-auto"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="nav-bar">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="students.html" class="nav-link">Students</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="fees.html" class="nav-link active">Fees</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="top-section container">
+            <div class="page-heading-section">
+                <h1 class="page-heading">Fees Management</h1>
+                <p class="page-subheading fw-bold">Track and manage student fee payments</p>
+            </div>
+            <button id="record-payment-btn" data-bs-toggle="modal" data-bs-target="#record-payment-modal">Record Payment</button>
+            <div class="modal fade" id="record-payment-modal">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 class="modal-title">New Payment</h2>
+                            <button class="btn btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name">
+                            </div>
+                            <div class="mb-3">
+                                <label for="date" class="form-label">Date</label>
+                                <input type="date" class="form-control" id="date">
+                            </div>
+                            <button class="btn btn-outline-success w-100" onclick="recordPayment();">Record</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="search-section container">
+            <div class="search-bar">
+                <i class="fa-solid fa-search search-logo"></i>
+                <input type="text" class="student-search-input" placeholder="Search student by name and class">
+            </div>
+            <button type="button" class="search-bar-btn" onclick="exportFeeRecord();">
+                <i class="fa-solid fa-download"></i>
+                Export
+            </button>
+        </section>
+        <section class="quick-stats-section">
+            <div class="quick-stats-student-page">
+
+            </div>
+        </section>
+        <section class="students-section container">
+            <h1 class="list-heading">Fee Records (<span id="student-count">0</span>)</h1>
+            <hr class="w-100">
+            <div id="students-container">
+                
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="block">
+                <img src="images/logo.png" alt="Learners Academy Logo" class="logo" style="width: 70px;">
+                <h5 class="brand-name fw-bold text-center">Learners Academy</h5>
+                <p class="text-secondary text-center">Quality meets Affordability</p>
+            </div>
+            <div class="block">
+                <h5 class="block-heading">Contact Info</h5>
+                <ul class="footer-list">
+                    <li><a href="telto:0317-2057558">0317-2057558</a></li>
+                    <li><a href="telto: 0328-9214505">0328-9214505</a></li>
+                    <li><a href="mailto: bilalnasireducation@gmail.com">bilalnasireducation@gmail.com</a></li>
+                </ul>
+            </div>
+            <div class="block">
+                <h5 class="block-heading">Quick Links</h5>
+                <ul class="footer-list">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="students.html">Student Management</a></li>
+                    <li><a href="fees.html">Fees Management</a></li>
+                </ul>
+            </div>
+            <div class="block">
+                <h5 class="block-heading">Social Links</h5>
+                <ul class="footer-list social">
+                    <li><a href=""><img src="images/communication.png" class="social-logo" alt="Facebook Logo"></a></li>
+                    <li><a href=""><img src="images/social.png" class="social-logo" alt="Instagram Logo"></a></li>
+                    <li><a href=""><img src="images/communication (1).png" class="social-logo" alt="Gmail Logo"></a>
+                    </li>
+                </ul>
+            </div>
+            <p class="fw-bold bg-secondary text-light text-center w-100 p-2">&copy; 2025 - Learners Academy - All Rights
+                Reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="js/studentslist.js"></script>
+    <script src="js/fees.js"></script>
+</body>
+
+</html>
